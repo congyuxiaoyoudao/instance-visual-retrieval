@@ -112,6 +112,8 @@ def run_local(root, sizes=(64, 256), top_n=100, workers=8):
             output = root / "results" / "coursework" / f"{ds.name}__{record['method']}"
             save_npz(output.with_suffix(".npz"), ranks=reranked, inliers=inliers)
             write_json(output.with_suffix(".json"), record)
+            print(json.dumps({"dataset": ds.name, "method": record["method"],
+                              "mAP": {p: record["metrics"][p]["mAP"] for p in ("medium", "hard")}}), flush=True)
 
 def reevaluate(root):
     """Recompute every metric from cached features, including local geometric reranking."""
