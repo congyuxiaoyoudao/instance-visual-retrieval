@@ -65,6 +65,14 @@ bash run_eval.sh  # Re-evaluate cached features
 
 Results are stored to `results/coursework/`; features are stored to `cache/coursework/`.
 
+## Retrieval efficiency
+
+After generating the `dino_s14_518_cls` feature cache, implementation TODOs in `instance_retrieval/efficiency.py` and run **Extension — Retrieval efficiency** in `writeup.ipynb` with `RUN_EFFICIENCY = True`.
+
+Then compare exact cosine search with 128/256/384-bit CLS sign hashes using NumPy and FAISS. We will see how storage and efficiency are trade off.
+
+![tradeoff](assets/tradeoff.png)
+
 ## Demo
 
 After generating features and results:
